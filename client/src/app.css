@@ -1,0 +1,118 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+
+  --text: #6b6375;
+  --text-h: #08060d;
+  --bg: #fff;
+  --surface: #f4f3ec;
+  --border: #e5e4e7;
+  --accent: #aa3bff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #9ca3af;
+    --text-h: #f3f4f6;
+    --bg: #16171d;
+    --surface: #1f2028;
+    --border: #2e303a;
+    --accent: #c084fc;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+#app {
+  min-height: 100vh;
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 0.75rem;
+  color: var(--text-h);
+  font-size: 2rem;
+}
+
+.auth-form {
+  display: grid;
+  gap: 0.65rem;
+  width: calc(100% - 2rem);
+  max-width: 420px;
+  margin: 3rem auto;
+  padding: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  text-align: left;
+}
+
+.auth-form label {
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+.auth-form input,
+.auth-form button {
+  padding: 0.75rem;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.auth-form input {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+}
+
+.auth-form button {
+  margin-top: 0.35rem;
+  border: 0;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-form p {
+  margin-top: 0.75rem;
+  text-align: center;
+}
+
+.auth-form a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.auth-form a:hover {
+  text-decoration: underline;
+}
+
+.app-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.25rem 1rem;
+}
+
+.app-nav button {
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-h);
+  font: inherit;
+  cursor: pointer;
+}

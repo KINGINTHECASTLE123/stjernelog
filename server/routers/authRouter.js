@@ -1,5 +1,7 @@
 import { Router } from "express";
+import { isLoggedIn } from "../middleware/authMiddleware.js";
 import { hashPassword, comparePassword } from "../util/passwordUtil.js";
+import { sendWelcomeEmail } from "../util/emailUtil.js";
 import db from "../database/connection.js";
 
 const router = Router();
@@ -20,10 +22,17 @@ router.post("/api/signup", async (req, res) => {
   }
 
   const hashedPassword = await hashPassword(password);
+
   db.prepare("INSERT INTO users (email, password) VALUES (?, ?)").run(
     email,
     hashedPassword,
   );
+
+  try {
+    await sendWelcomeEmail(email);
+  } catch (error) {
+    console.error("Could not send welcome email:", error);
+  }
 
   res.status(201).send({ message: "User created" });
 });
@@ -45,7 +54,6 @@ router.post("/api/login", async (req, res) => {
   req.session.user = {
     id: user.id,
     email: user.email,
-    role: user.role,
   };
 
   res.send({ data: req.session.user });
@@ -62,12 +70,8 @@ router.post("/api/logout", (req, res) => {
   });
 });
 
-// Check if logged in
-router.get("/api/me", (req, res) => {
-  if (!req.session.user) {
-    return res.status(401).send({ message: "Not logged in" });
-  }
-
+// Get the logged in user profile
+router.get("/api/profile", isLoggedIn, (req, res) => {
   res.send({ data: req.session.user });
 });
 
