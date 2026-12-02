@@ -66,8 +66,7 @@ The Vite development server forwards `/api` requests to the backend at http://lo
 stjernelog/
 ├── server/
 │   ├── app.js           Express setup, middleware and routers
-│   ├── routers/         API routes (authRouter.js)
-│   ├── middleware/      isLoggedIn for protected routes
+│   ├── routers/         API routes (authRouter.js), isLoggedIn for protected routes
 │   ├── database/        SQLite connection and table setup
 │   └── util/            Password hashing and welcome email
 └── client/

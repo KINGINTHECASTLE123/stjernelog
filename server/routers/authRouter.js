@@ -1,10 +1,16 @@
 import { Router } from "express";
-import { isLoggedIn } from "../middleware/authMiddleware.js";
 import { hashPassword, comparePassword } from "../util/passwordUtil.js";
 import { sendWelcomeEmail } from "../util/emailUtil.js";
 import db from "../database/connection.js";
 
 const router = Router();
+
+function isLoggedIn(req, res, next) {
+  if (!req.session.user) {
+    return res.status(401).send({ message: "You must be logged in" });
+  }
+  next();
+}
 
 // Signup
 router.post("/api/signup", async (req, res) => {

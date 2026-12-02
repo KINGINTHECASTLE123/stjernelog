@@ -17,7 +17,7 @@ app.use(
     secret: process.env.SESSION_KEY,
     resave: false,
     saveUninitialized: false,
-    cookie: { httpOnly: true, sameSite: "lax", secure: false },
+    cookie: { secure: false },
   }),
 );
 
@@ -53,5 +53,5 @@ app.listen(PORT, (error) => {
     console.log("Error starting the server", error);
     return;
   }
-  console.log("Server is running on port", 9090);
+  console.log("Server is running on port", PORT);
 });

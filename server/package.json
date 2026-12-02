@@ -5,7 +5,8 @@
   "main": "app.js",
   "type": "module",
   "scripts": {
-    "start-dev": "nodemon app.js"
+    "start-dev": "nodemon app.js",
+    "lint": "eslint"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
@@ -17,6 +18,9 @@
     "nodemailer": "^10.6.2"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
     "nodemon": "^3.1.14"
   }
 }

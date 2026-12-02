@@ -37,10 +37,22 @@
   <h1>Login</h1>
 
   <label for="email">Email</label>
-  <input id="email" type="email" placeholder="Enter email" bind:value={email} required/>
+  <input
+    id="email"
+    type="email"
+    placeholder="Enter email"
+    bind:value={email}
+    required
+  />
 
   <label for="password">Password</label>
-  <input id="password" type="password" placeholder="Enter password" bind:value={password} required/>
+  <input
+    id="password"
+    type="password"
+    placeholder="Enter password"
+    bind:value={password}
+    required
+  />
 
   <button type="submit">Login</button>
 
