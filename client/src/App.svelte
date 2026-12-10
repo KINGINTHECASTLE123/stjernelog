@@ -26,7 +26,7 @@
     </nav>
   {/if}
 
-  <main>
+  <main class="container">
     <Route path="/login">
       <Login />
     </Route>
