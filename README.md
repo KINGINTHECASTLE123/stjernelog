@@ -1,6 +1,6 @@
-# Stjernelog
+# StarLog
 
-Stjernelog is a web app for astronomy enthusiasts. The long-term goal is to help users record observations of the night sky and find good conditions for stargazing.
+StarLog is a web app for astronomy enthusiasts. The long-term goal is to help users record observations of the night sky and find good conditions for stargazing.
 
 This hand-in focuses on authentication and authorization. Users can create an account, log in and out, and access a protected page.
 
@@ -63,7 +63,7 @@ The Vite development server forwards `/api` requests to the backend at http://lo
 ## Project structure
 
 ```
-stjernelog/
+StarLog/
 ├── server/
 │   ├── app.js           Express setup, middleware and routers
 │   ├── routers/         API routes (authRouter.js), isLoggedIn for protected routes
